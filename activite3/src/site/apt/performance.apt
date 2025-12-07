@@ -1,0 +1,51 @@
+ ------
+ Performance Report – Sudoku Solver
+ ------
+ ------
+ 2025-12-05
+ ------
+
+Performance Report – Sudoku Solver
+
+ Ce rapport présente les mesures de performance réalisées sur les solveurs du projet :
+
+ * {{{./apidocs/fr/miage/activite3/sudoku/BacktrackingSolver.html}BacktrackingSolver}}
+
+ * {{{./apidocs/fr/miage/activite3/sudoku/HeuristicSolver.html}HeuristicSolver}}
+
+ Les tests ont été effectués automatiquement via la classe PerformanceTest.
+
+* Résultats de performance
+
+ Les données ci-dessous sont générées automatiquement depuis
+
+ target/performance/performance-report.md.
+
+** Résultats Importés
+
+@include::../../../target/performance/performance-report.md@
+
+* Analyse comparative
+
+** Résumé général
+
+ * Le solveur heuristique améliore fortement les temps d'exécution.
+
+ * Les gains sont visibles sur les trois tailles de grilles : 9×9, 16×16 et 25×25.
+
+ * Le solveur backtracking devient inefficace dès 16×16, tandis que l'heuristique reste stable.
+
+** Points clés
+
+ * *Réduction drastique du nombre d'essais* grâce au tri des cases (MRV).
+
+ * *Moins de récursion* donc une meilleure utilisation CPU.
+
+ * La mémoire consommée augmente parfois pour l'heuristique (c'est normal : plus d'états stockés).
+
+* Conclusion
+
+ Le solveur heuristique représente une amélioration significative du solveur naïf.
+
+ Le rapport confirme la pertinence des optimisations effectuées.
+

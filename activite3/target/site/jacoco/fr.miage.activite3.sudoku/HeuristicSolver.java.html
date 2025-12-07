@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HeuristicSolver.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Activite 3 - Sudoku Solver</a> &gt; <a href="index.source.html" class="el_package">fr.miage.activite3.sudoku</a> &gt; <span class="el_source">HeuristicSolver.java</span></div><h1>HeuristicSolver.java</h1><pre class="source lang-java linenums">package fr.miage.activite3.sudoku;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Résolveur avec heuristique MRV (Minimum Remaining Values). */
+public final class HeuristicSolver implements Solver {
+    /** Constructeur par défaut. */
+<span class="fc" id="L9">    public HeuristicSolver() {</span>
+<span class="fc" id="L10">    }</span>
+
+    @Override
+    public boolean solve(final Grid grid) {
+<span class="fc" id="L14">        final int n = grid.dimension();</span>
+<span class="fc" id="L15">        int bestR = -1;</span>
+<span class="fc" id="L16">        int bestC = -1;</span>
+<span class="fc" id="L17">        int bestCount = Integer.MAX_VALUE;</span>
+<span class="fc" id="L18">        List&lt;Character&gt; bestCandidates = null;</span>
+
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        for (int r = 0; r &lt; n; r++) {</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">            for (int c = 0; c &lt; n; c++) {</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">                if (grid.get(r, c) == null) {</span>
+<span class="fc" id="L23">                    final List&lt;Character&gt; cand = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">                    if (grid instanceof SudokuGrid sg) {</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">                        for (final char v : grid.alphabet()) {</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">                            if (sg.isValidPlacement(r, c, v)) {</span>
+<span class="fc" id="L27">                                cand.add(v);</span>
+                            }
+<span class="fc" id="L29">                        }</span>
+                    }
+<span class="fc bfc" id="L31" title="All 2 branches covered.">                    if (cand.isEmpty()) {</span>
+<span class="fc" id="L32">                        return false;</span>
+                    }
+<span class="fc bfc" id="L34" title="All 2 branches covered.">                    if (cand.size() &lt; bestCount) {</span>
+<span class="fc" id="L35">                        bestCount = cand.size();</span>
+<span class="fc" id="L36">                        bestR = r;</span>
+<span class="fc" id="L37">                        bestC = c;</span>
+<span class="fc" id="L38">                        bestCandidates = cand;</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">                        if (bestCount == 1) {</span>
+<span class="fc" id="L40">                            break;</span>
+                        }
+                    }
+                }
+            }
+        }
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (bestR == -1) {</span>
+<span class="fc" id="L47">            return true; // pas de case vide</span>
+        }
+
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        for (final char v : bestCandidates) {</span>
+<span class="fc" id="L51">            grid.set(bestR, bestC, v);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">            if (solve(grid)) {</span>
+<span class="fc" id="L53">                return true;</span>
+            }
+<span class="fc" id="L55">            grid.set(bestR, bestC, null);</span>
+<span class="fc" id="L56">        }</span>
+<span class="fc" id="L57">        return false;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

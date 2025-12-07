@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/BacktrackingSolver.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/HeuristicSolver.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/SudokuGrid.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/Grid.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/GridParser.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/Solver.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/OptimizedHeuristicSolver.java">
+</file>
+<file name="/Users/trustandfair/Documents/C306/activite3/src/main/java/fr/miage/activite3/sudoku/package-info.java">
+</file>
+</checkstyle>

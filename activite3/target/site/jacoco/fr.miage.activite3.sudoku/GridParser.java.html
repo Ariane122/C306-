@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GridParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Activite 3 - Sudoku Solver</a> &gt; <a href="index.source.html" class="el_package">fr.miage.activite3.sudoku</a> &gt; <span class="el_source">GridParser.java</span></div><h1>GridParser.java</h1><pre class="source lang-java linenums">package fr.miage.activite3.sudoku;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
+
+/** Lecteur de grille depuis un fichier texte de ressources.
+ * Format: N lignes, chaque ligne avec N caractères ('.' pour vide).
+ */
+public final class GridParser {
+    /** Constante pour la dimension 9x9. */
+    private static final int DIMENSION_9 = 9;
+    /** Constante pour la dimension 16x16. */
+    private static final int DIMENSION_16 = 16;
+    /** Constante pour la dimension 25x25. */
+    private static final int DIMENSION_25 = 25;
+
+    private GridParser() { }
+
+    /** Parse une grille depuis une ressource du classpath.
+     * @param resource chemin de la ressource (ex: &quot;/grids/easy.txt&quot;)
+     * @return grille parsée
+     * @throws IOException si la ressource n'existe pas ou est invalide
+     */
+    public static Grid parseResource(final String resource) throws IOException {
+<span class="fc" id="L30">        try (InputStream in = GridParser.class.getResourceAsStream(resource)) {</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">            if (in == null) {</span>
+<span class="fc" id="L32">                throw new IOException(&quot;Ressource introuvable: &quot; + resource);</span>
+            }
+<span class="fc" id="L34">            try (BufferedReader br = new BufferedReader(</span>
+                    new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                String line;
+<span class="fc" id="L37">                final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L38">                int n = -1;</span>
+<span class="fc" id="L39">                int count = 0;</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">                while ((line = br.readLine()) != null) {</span>
+<span class="fc" id="L41">                    line = line.strip();</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">                    if (line.isEmpty()) {</span>
+<span class="fc" id="L43">                        continue;</span>
+                    }
+<span class="fc bfc" id="L45" title="All 2 branches covered.">                    if (n &lt; 0) {</span>
+<span class="fc" id="L46">                        final int lineLength = line.length();</span>
+<span class="fc" id="L47">                        n = lineLength;</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">                    } else if (line.length() != n) {</span>
+<span class="fc" id="L49">                        throw new IOException(</span>
+                                &quot;Lignes de longueurs différentes&quot;);
+                    }
+<span class="fc" id="L52">                    sb.append(line).append('\n');</span>
+<span class="fc" id="L53">                    count++;</span>
+                }
+<span class="fc bfc" id="L55" title="All 4 branches covered.">                if (n &lt;= 0 || count != n) {</span>
+<span class="fc" id="L56">                    throw new IOException(&quot;Grille non carrée N x N&quot;);</span>
+                }
+<span class="fc" id="L58">                return gridFromString(sb.toString(), n);</span>
+            }
+        }
+    }
+
+    private static Grid gridFromString(final String data, final int n) {
+<span class="fc" id="L64">        final Set&lt;Character&gt; alphabet = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (n == DIMENSION_9) {</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">            for (char c = '1'; c &lt;= '9'; c++) {</span>
+<span class="fc" id="L67">                alphabet.add(c);</span>
+            }
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        } else if (n == DIMENSION_16) {</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            for (char c = '0'; c &lt;= '9'; c++) {</span>
+<span class="fc" id="L71">                alphabet.add(c);</span>
+            }
+<span class="fc bfc" id="L73" title="All 2 branches covered.">            for (char c = 'A'; c &lt;= 'F'; c++) {</span>
+<span class="fc" id="L74">                alphabet.add(c);</span>
+            }
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        } else if (n == DIMENSION_25) {</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">            for (char c = 'A'; c &lt;= 'Y'; c++) {</span>
+<span class="fc" id="L78">                alphabet.add(c);</span>
+            }
+        } else {
+            // Définit un alphabet simple: chiffres puis lettres si besoin
+<span class="nc bnc" id="L82" title="All 4 branches missed.">            for (char c = '1'; c &lt;= '9' &amp;&amp; alphabet.size() &lt; n; c++) {</span>
+<span class="nc" id="L83">                alphabet.add(c);</span>
+            }
+<span class="nc bnc" id="L85" title="All 4 branches missed.">            for (char c = 'A'; alphabet.size() &lt; n &amp;&amp; c &lt;= 'Z'; c++) {</span>
+<span class="nc" id="L86">                alphabet.add(c);</span>
+            }
+        }
+<span class="fc" id="L89">        return new SudokuGrid(n, alphabet, data);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

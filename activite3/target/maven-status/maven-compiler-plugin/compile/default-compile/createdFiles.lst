@@ -1,0 +1,7 @@
+fr/miage/activite3/sudoku/Solver.class
+fr/miage/activite3/sudoku/HeuristicSolver.class
+fr/miage/activite3/sudoku/SudokuGrid.class
+fr/miage/activite3/sudoku/Grid.class
+fr/miage/activite3/sudoku/GridParser.class
+fr/miage/activite3/sudoku/BacktrackingSolver.class
+fr/miage/activite3/sudoku/package-info.class

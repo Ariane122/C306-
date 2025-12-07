@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Activite 3 - Sudoku Solver,fr.miage.activite3.sudoku,BacktrackingSolver,0,72,1,13,0,16,1,8,0,2
+Activite 3 - Sudoku Solver,fr.miage.activite3.sudoku,GridParser,40,170,9,27,4,34,5,15,0,2
+Activite 3 - Sudoku Solver,fr.miage.activite3.sudoku,HeuristicSolver,0,126,1,23,0,34,1,13,0,2
+Activite 3 - Sudoku Solver,fr.miage.activite3.sudoku,SudokuGrid,2,379,1,51,1,64,1,36,0,11

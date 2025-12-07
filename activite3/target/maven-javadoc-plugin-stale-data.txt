@@ -1,0 +1,42 @@
+@options
+@packages
+--class-path
+'/Users/trustandfair/Documents/C306/activite3/target/sudoku-solver-1.0.0.jar:/Users/trustandfair/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/Users/trustandfair/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/trustandfair/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/Users/trustandfair/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/trustandfair/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/Users/trustandfair/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar'
+-encoding
+'UTF-8'
+-protected
+--release
+17
+-sourcepath
+'/Users/trustandfair/Documents/C306/activite3/src/main/java:/Users/trustandfair/Documents/C306/activite3/target/generated-sources/annotations'
+-author
+-bottom
+'Copyright &#169; 2025. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/Users/trustandfair/Documents/C306/activite3/target/site/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'Activite 3 - Sudoku Solver 1.0.0 API'
+-use
+-version
+-windowtitle
+'Activite 3 - Sudoku Solver 1.0.0 API'
+fr.miage.activite3.sudoku
+/Users/trustandfair/Documents/C306/activite3/src/main/java = 1764763319925
+/Users/trustandfair/Documents/C306/activite3/target/generated-sources/annotations = 1764963328071
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/tag-search-index.js = 1764963337415
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/overview-tree.html = 1764963337387
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/module-search-index.js = 1764963337411
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/index.html = 1764963337437
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/package-search-index.js = 1764963337413
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/index-all.html = 1764963337433
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/allpackages-index.html = 1764963337409
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/member-search-index.js = 1764963337415
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/help-doc.html = 1764963337439
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/element-list = 1764963337320
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/search.html = 1764963337435
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/allclasses-index.html = 1764963337406
+/Users/trustandfair/Documents/C306/activite3/target/site/apidocs/type-search-index.js = 1764963337414

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SudokuGrid.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Activite 3 - Sudoku Solver</a> &gt; <a href="index.source.html" class="el_package">fr.miage.activite3.sudoku</a> &gt; <span class="el_source">SudokuGrid.java</span></div><h1>SudokuGrid.java</h1><pre class="source lang-java linenums">package fr.miage.activite3.sudoku;
+
+import java.util.Objects;
+import java.util.Set;
+
+/** Implémentation simple d'une grille Sudoku. */
+public final class SudokuGrid implements Grid {
+    /** Dimension de la grille. */
+    private final int n;
+    /** Taille d'un bloc (sqrt(n)). */
+    private final int block;
+    /** Alphabet autorisé. */
+    private final Set&lt;Character&gt; alphabet;
+    /** Cellules de la grille. */
+    private final Character[][] cells;
+    /** Indique si chaque cellule est modifiable. */
+    private final boolean[][] mutable;
+
+    /** Construit une grille depuis une chaîne de N lignes de N caractères.
+     * @param dimension dimension de la grille (ex: 9 pour 9x9)
+     * @param allowedAlphabet ensemble des caractères autorisés
+     * @param data chaîne contenant N lignes de N caractères ('.' pour vide)
+     */
+    public SudokuGrid(final int dimension,
+<span class="fc" id="L25">            final Set&lt;Character&gt; allowedAlphabet, final String data) {</span>
+<span class="fc" id="L26">        this.n = dimension;</span>
+<span class="fc" id="L27">        this.block = (int) Math.round(Math.sqrt(dimension));</span>
+<span class="fc" id="L28">        this.alphabet = Set.copyOf(allowedAlphabet);</span>
+<span class="fc" id="L29">        this.cells = new Character[dimension][dimension];</span>
+<span class="fc" id="L30">        this.mutable = new boolean[dimension][dimension];</span>
+<span class="fc" id="L31">        final String[] lines = data.split(&quot;\n&quot;);</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (lines.length != dimension) {</span>
+<span class="fc" id="L33">            throw new IllegalArgumentException(</span>
+                    &quot;Données incompatibles avec n=&quot; + dimension);
+        }
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (int r = 0; r &lt; dimension; r++) {</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">            if (lines[r].length() != dimension) {</span>
+<span class="fc" id="L38">                throw new IllegalArgumentException(&quot;Ligne &quot; + r + &quot; invalide&quot;);</span>
+            }
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            for (int c = 0; c &lt; dimension; c++) {</span>
+<span class="fc" id="L41">                final char ch = lines[r].charAt(c);</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">                if (ch == '.') {</span>
+<span class="fc" id="L43">                    cells[r][c] = null;</span>
+<span class="fc" id="L44">                    mutable[r][c] = true;</span>
+                } else {
+<span class="fc bfc" id="L46" title="All 2 branches covered.">                    if (!allowedAlphabet.contains(ch)) {</span>
+<span class="fc" id="L47">                        throw new IllegalArgumentException(</span>
+                                &quot;Symbole interdit: &quot; + ch);
+                    }
+<span class="fc" id="L50">                    cells[r][c] = ch;</span>
+<span class="fc" id="L51">                    mutable[r][c] = false;</span>
+                }
+            }
+        }
+<span class="fc" id="L55">    }</span>
+
+<span class="fc" id="L57">    private SudokuGrid(final SudokuGrid other) {</span>
+<span class="fc" id="L58">        this.n = other.n;</span>
+<span class="fc" id="L59">        this.block = other.block;</span>
+<span class="fc" id="L60">        this.alphabet = other.alphabet;</span>
+<span class="fc" id="L61">        this.cells = new Character[n][n];</span>
+<span class="fc" id="L62">        this.mutable = new boolean[n][n];</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        for (int r = 0; r &lt; n; r++) {</span>
+<span class="fc" id="L64">            System.arraycopy(other.cells[r], 0, this.cells[r], 0, n);</span>
+<span class="fc" id="L65">            System.arraycopy(other.mutable[r], 0, this.mutable[r], 0, n);</span>
+        }
+<span class="fc" id="L67">    }</span>
+
+    @Override
+    public int dimension() {
+<span class="fc" id="L71">        return n;</span>
+    }
+    @Override
+    public Set&lt;Character&gt; alphabet() {
+<span class="fc" id="L75">        return Set.copyOf(alphabet);</span>
+    }
+    @Override
+    public Character get(final int row, final int col) {
+<span class="fc" id="L79">        return cells[row][col];</span>
+    }
+    @Override
+    public boolean isMutable(final int row, final int col) {
+<span class="fc" id="L83">        return mutable[row][col];</span>
+    }
+
+    @Override
+    public void set(final int row, final int col, final Character v) {
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (!mutable[row][col]) {</span>
+<span class="fc" id="L89">            throw new IllegalStateException(&quot;Case non modifiable&quot;);</span>
+        }
+<span class="fc bfc" id="L91" title="All 4 branches covered.">        if (v != null &amp;&amp; !alphabet.contains(v)) {</span>
+<span class="fc" id="L92">            throw new IllegalArgumentException(&quot;Symbole interdit&quot;);</span>
+        }
+<span class="fc" id="L94">        cells[row][col] = v;</span>
+<span class="fc" id="L95">    }</span>
+
+    @Override
+    public boolean isComplete() {
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        for (int r = 0; r &lt; n; r++) {</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">            for (int c = 0; c &lt; n; c++) {</span>
+<span class="fc bfc" id="L101" title="All 4 branches covered.">                if (cells[r][c] == null || !isValidAt(r, c, cells[r][c])) {</span>
+<span class="fc" id="L102">                    return false;</span>
+                }
+            }
+        }
+<span class="fc" id="L106">        return true;</span>
+    }
+
+    boolean isValidPlacement(final int row, final int col, final Character v) {
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        if (v == null) {</span>
+<span class="fc" id="L111">            return true;</span>
+        }
+        // ligne/colonne
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        for (int i = 0; i &lt; n; i++) {</span>
+<span class="fc bfc" id="L115" title="All 4 branches covered.">            if (i != col &amp;&amp; Objects.equals(cells[row][i], v)) {</span>
+<span class="fc" id="L116">                return false;</span>
+            }
+<span class="fc bfc" id="L118" title="All 4 branches covered.">            if (i != row &amp;&amp; Objects.equals(cells[i][col], v)) {</span>
+<span class="fc" id="L119">                return false;</span>
+            }
+        }
+        // bloc
+<span class="fc" id="L123">        final int br = (row / block) * block;</span>
+<span class="fc" id="L124">        final int bc = (col / block) * block;</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        for (int r = br; r &lt; br + block; r++) {</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">            for (int c = bc; c &lt; bc + block; c++) {</span>
+<span class="fc bfc" id="L127" title="All 6 branches covered.">                if ((r != row || c != col) &amp;&amp; Objects.equals(cells[r][c], v)) {</span>
+<span class="fc" id="L128">                    return false;</span>
+                }
+            }
+        }
+<span class="fc" id="L132">        return true;</span>
+    }
+
+    private boolean isValidAt(final int row, final int col, final Character v) {
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        if (v == null) {</span>
+<span class="nc" id="L137">            return false;</span>
+        }
+<span class="fc" id="L139">        return isValidPlacement(row, col, v);</span>
+    }
+
+    @Override
+    public Grid copy() {
+<span class="fc" id="L144">        return new SudokuGrid(this);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

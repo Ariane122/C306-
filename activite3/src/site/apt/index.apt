@@ -1,0 +1,39 @@
+ ------
+ Activité 3 - Sudoku Solver
+ ------
+ ------
+ 2025-12-05
+ ------
+
+Activité 3 - Sudoku Solver
+
+ Bienvenue sur la documentation du projet Sudoku Solver.
+
+* Description
+
+ Ce projet implémente plusieurs algorithmes de résolution de grilles Sudoku :
+
+ * {{{./apidocs/fr/miage/activite3/sudoku/BacktrackingSolver.html}BacktrackingSolver}} : solveur basé sur le backtracking
+
+ * {{{./apidocs/fr/miage/activite3/sudoku/HeuristicSolver.html}HeuristicSolver}} : solveur utilisant des heuristiques (MRV)
+
+ * {{{./apidocs/fr/miage/activite3/sudoku/OptimizedHeuristicSolver.html}OptimizedHeuristicSolver}} : version optimisée du solveur heuristique
+
+* Navigation
+
+ * {{{./project-info.html}Project Information}} - Informations générales sur le projet
+
+ * {{{./project-reports.html}Project Reports}} - Rapports d'analyse de code
+
+ * {{{./apidocs/index.html}Javadoc}} - Documentation de l'API
+
+* Rapports disponibles
+
+ * *Checkstyle* : {{{./checkstyle.html}Vérification du style de code}}
+
+ * *PMD* : {{{./pmd.html}Analyse statique du code}}
+
+ * *SpotBugs* : {{{./spotbugs.html}Détection de bugs potentiels}}
+
+ * *JaCoCo* : {{{./jacoco/index.html}Couverture de code par les tests}}
+

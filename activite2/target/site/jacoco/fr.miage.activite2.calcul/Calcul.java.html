@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Calcul.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Activite 2</a> &gt; <a href="index.source.html" class="el_package">fr.miage.activite2.calcul</a> &gt; <span class="el_source">Calcul.java</span></div><h1>Calcul.java</h1><pre class="source lang-java linenums">package fr.miage.activite2.calcul;
+
+/**
+ * Classe utilitaire de calculs simples.
+ * Conçue pour passer Checkstyle, PMD et SpotBugs.
+ */
+public final class Calcul {
+
+    /** Constructeur privé pour classe utilitaire. */
+    private Calcul() { }
+
+    /**
+     * Additionne deux entiers.
+     *
+     * @param a premier opérande
+     * @param b second opérande
+     * @return la somme a + b
+     */
+    public static int somme(final int a, final int b) {
+<span class="fc" id="L20">        return a + b;</span>
+    }
+
+    /**
+     * Retourne la note bornée dans l'intervalle [min, max].
+     * &lt;ul&gt;
+     *     &lt;li&gt;Si note &amp;gt;= max, retourne max&lt;/li&gt;
+     *     &lt;li&gt;Si note &amp;lt;= min, retourne min&lt;/li&gt;
+     *     &lt;li&gt;Sinon, retourne note&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * @param note valeur de la note
+     * @param min borne inférieure incluse
+     * @param max borne supérieure incluse
+     * @return la note bornée
+     * @throws IllegalArgumentException si min &amp;gt; max
+     */
+    public static double noteBornee(
+            final double note, final double min, final double max) {
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (min &gt; max) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(&quot;min doit être &lt;= max&quot;);</span>
+        }
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (note &gt;= max) {</span>
+<span class="fc" id="L43">            return max;</span>
+        }
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (note &lt;= min) {</span>
+<span class="fc" id="L46">            return min;</span>
+        }
+<span class="fc" id="L48">        return note;</span>
+    }
+
+    /**
+     * Réalise la division entière a / b.
+     *
+     * @param a dividende
+     * @param b diviseur (non nul)
+     * @return a / b
+     * @throws IllegalArgumentException si b == 0
+     */
+    public static int division(final int a, final int b) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        if (b == 0) {</span>
+<span class="fc" id="L61">            throw new IllegalArgumentException(&quot;b ne doit pas etre 0&quot;);</span>
+        }
+<span class="fc" id="L63">        return a / b;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

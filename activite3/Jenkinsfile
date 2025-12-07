@@ -1,0 +1,53 @@
+pipeline {
+  agent any
+  tools { maven 'Maven-3' }
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+    stage('Build & Test') {
+      steps {
+        sh 'mvn -q -DskipTests=false clean verify'
+      }
+      post {
+        always {
+          junit 'activite3/target/surefire-reports/*.xml'
+        }
+      }
+    }
+    stage('Mutation Testing') {
+      steps {
+        sh 'cd activite3 && mvn -q -DskipTests=false org.pitest:pitest-maven:mutationCoverage'
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'activite3/target/pit-reports/**', fingerprint: true
+        }
+      }
+    }
+    stage('Site') {
+      steps {
+        sh 'cd activite3 && mvn -q site'
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'activite3/target/site/**', fingerprint: true
+          publishHTML([
+            reportDir: 'activite3/target/site',
+            reportFiles: 'index.html',
+            reportName: 'Maven Site'
+          ])
+        }
+      }
+    }
+  }
+  post {
+    always {
+      recordIssues tools: [
+        checkStyle(pattern: 'activite3/target/checkstyle-result.xml'),
+        spotBugs(pattern: 'activite3/target/spotbugsXml.xml'),
+        pmdParser(pattern: 'activite3/target/pmd.xml')
+      ]
+    }
+  }
+}
